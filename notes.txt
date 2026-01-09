@@ -1,0 +1,97 @@
+uvicorn main:app --reload
+
+Below are ready-to-use, SAFE, and REALISTIC inputs that work perfectly with your current live IDS dashboard (UNSW-NB15–based). You can paste these manually or simulate them via your random generator.
+
+✅ NORMAL TRAFFIC (Web Browsing / HTTPS)
+Use this to show “Normal Traffic” in demo / viva
+
+dur:     0.45
+proto:   tcp
+service: http
+state:   FIN
+spkts:   12
+dpkts:   10
+sbytes:  620
+dbytes:  540
+Why it’s normal
+
+Short connection Balanced packets Small byte count TCP FIN state HTTP service
+👉 Expected result:
+
+✅ Normal Traffic
+Confidence: ~60–80%
+🚨 ATTACK TRAFFIC (DoS / Flood-like)
+Use this to show “Attack Detected” clearly
+
+dur:     0.01
+proto:   udp
+service: dns
+state:   CON
+spkts:   220
+dpkts:   1
+sbytes:  18000
+dbytes:  120
+Why it’s attack-like
+
+Very short duration Extremely high packets One-sided traffic UDP flood pattern DNS abuse
+👉 Expected result:
+
+🚨 Attack Detected
+Confidence: ~85–98%
+🚨 ATTACK TRAFFIC (ICMP Flood – Stress Test)
+This tests unseen categories + robustness
+
+dur:     0.00
+proto:   icmp
+service: -
+state:   INT
+spkts:   350
+dpkts:   0
+sbytes:  26000
+dbytes:  0
+Why this is powerful
+
+ICMP flood No responses Large packet volume Tests encoder’s unknown handling
+👉 Expected result:
+
+🚨 Attack Detected
+Confidence: ~90–99%
+🧪 QUICK COPY-PASTE VERSION
+Normal
+0.45
+tcp
+http
+FIN
+12
+10
+620
+540
+Attack (UDP)
+0.01
+udp
+dns
+CON
+220
+1
+18000
+120
+Attack (ICMP)
+0.00
+icmp
+-
+INT
+350
+0
+26000
+0
+🎓 WHAT TO SAY IN VIVA / INTERVIEW
+“Normal traffic shows balanced packets and moderate byte counts, while attack traffic exhibits abnormal packet bursts, short durations, and asymmetric flows — which our IDS detects with high confidence.”
+
+🔥 PRO TIP FOR LIVE DEMO
+Click 🎲 Random Traffic Click Detect Open YouTube / ping Google Watch real-time Chart.js spike Trigger attack input → chart jumps 📈
+That’s SOC-level impact.
+
+If you want next:
+
+🔔 Alert table (SIEM style) 🧠 Deep learning real-time IDS 📊 Attack type classification 📝 Full project report + PPT
+Just say the word 👊

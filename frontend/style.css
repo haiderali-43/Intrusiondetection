@@ -1,0 +1,25 @@
+body {
+    background: #020617;
+    color: #e5e7eb;
+    font-family: Arial;
+    text-align: center;
+}
+
+input {
+    display: block;
+    margin: 8px auto;
+    padding: 8px;
+    width: 300px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #22c55e;
+    border: none;
+    cursor: pointer;
+}
+
+h2 {
+    margin-top: 20px;
+}

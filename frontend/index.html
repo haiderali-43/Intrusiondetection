@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>UNSW-NB15 IDS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Intrusion Detection System</h1>
+    <form id="idsForm"> <input type="number" step="any" placeholder="Duration (dur)" id="dur"> <input type="text"
+            placeholder="Protocol (proto)" id="proto"> <input type="text" placeholder="Service" id="service"> <input
+            type="text" placeholder="State" id="state"> <input type="number" placeholder="Source Packets" id="spkts">
+        <input type="number" placeholder="Destination Packets" id="dpkts"> <input type="number"
+            placeholder="Source Bytes" id="sbytes"> <input type="number" placeholder="Destination Bytes" id="dbytes">
+        <button type="button" onclick="detect()">Detect</button> </form>
+    <h2 id="result"></h2>
+    <script src="script.js"></script>
+</body>
+
+</html>
